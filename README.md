@@ -19,6 +19,22 @@ http://localhost:8080/v3/api-docs.
 mvn test
 ```
 
+## API
+
+Times are local office time (Asia/Kolkata), sent and returned as `yyyy-MM-ddTHH:mm`.
+
+| Method | Path | What |
+|---|---|---|
+| GET | `/api/rooms` | Seeded rooms |
+| POST | `/api/bookings` | Create a booking (201, 400, 404, 409, 422) |
+| GET | `/api/bookings/{id}` | One booking |
+| POST | `/api/bookings/{id}/cancel` | Cancel; a second cancel returns the same result |
+| GET | `/api/rooms/{roomId}/bookings?date=2027-01-05` | A room's active bookings on a date, in time order |
+
+```bash
+curl -X POST localhost:8080/api/bookings -H 'Content-Type: application/json' -d '{"roomId":3,"title":"Planning","organiserEmail":"asha@example.com","attendeeEmails":["ravi@example.com"],"startTime":"2027-01-05T10:00","endTime":"2027-01-05T11:00"}'
+```
+
 ## Error format
 
 Every error response has the same JSON shape:
@@ -32,5 +48,5 @@ Every error response has the same JSON shape:
 
 | # | Question | PR link |
 |---|----------|---------|
-| 1 | Room Booking API | |
+| 1 | Room Booking API | [#1](../../pull/1) |
 | 2 | Free Slots & Safe Booking | |
