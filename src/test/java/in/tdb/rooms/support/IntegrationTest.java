@@ -25,6 +25,8 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -41,7 +43,11 @@ public abstract class IntegrationTest {
     protected static final long VEGA_CAPACITY_8 = 3;
     protected static final long DRACO_INACTIVE = 6;
 
+    protected static final long SIRIUS_CAPACITY_12 = 4;
+    protected static final long POLARIS_CAPACITY_20 = 5;
+
     private static final AtomicInteger DAYS_USED = new AtomicInteger();
+    private static final AtomicInteger EMAILS_USED = new AtomicInteger();
 
     @Autowired
     protected TestRestTemplate http;
@@ -96,6 +102,20 @@ public abstract class IntegrationTest {
 
     protected ResponseEntity<JsonNode> post(String path, Object body) {
         return http.postForEntity(path, body, JsonNode.class);
+    }
+
+    protected ResponseEntity<JsonNode> postWithKey(String path, Object body, String idempotencyKey) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Idempotency-Key", idempotencyKey);
+        return http.exchange(path, HttpMethod.POST, new HttpEntity<>(body, headers), JsonNode.class);
+    }
+
+    protected static String uniqueEmail(String person) {
+        return person + "-" + EMAILS_USED.incrementAndGet() + "@example.com";
+    }
+
+    protected static String uniqueKey() {
+        return "retry-key-" + EMAILS_USED.incrementAndGet();
     }
 
     protected ResponseEntity<JsonNode> get(String path, Object... uriVariables) {
