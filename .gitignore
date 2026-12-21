@@ -1,0 +1,17 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+data/
+.env
+.env.*
+*.pem
+*.key
+*.textClipping
+.claude/settings.local.json
+LOG.md
+WALKTHROUGH-SCRIPT.md
+RECORDING-SCRIPT.md
