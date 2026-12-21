@@ -30,6 +30,16 @@ class FreeSlotsTest extends IntegrationTest {
     }
 
     @Test
+    void aBookingNestedInsideAnotherNeverOpensAFalseGap() {
+        LocalDate day = unusedDay();
+        String b = uniqueEmail("b");
+        bookId(SIRIUS_CAPACITY_12, day, "13:00", "14:00", b);
+        bookId(POLARIS_CAPACITY_20, day, "13:15", "13:45", b);
+
+        assertThat(spans(freeSlots(day, 15, b).getBody())).containsExactly("09:00-13:00", "14:00-18:00");
+    }
+
+    @Test
     void gapsShorterThanTheDurationAreLeftOut() {
         LocalDate day = unusedDay();
         String a = uniqueEmail("a");
