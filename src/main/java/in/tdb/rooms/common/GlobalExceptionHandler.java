@@ -44,6 +44,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "Request has invalid fields", req, fields);
     }
 
+    @ExceptionHandler(InvalidFieldsException.class)
+    ResponseEntity<ApiError> handleRuleValidation(InvalidFieldsException ex, HttpServletRequest req) {
+        return build(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", ex.getMessage(), req, ex.fieldErrors());
+    }
+
     @ExceptionHandler(ConstraintViolationException.class)
     ResponseEntity<ApiError> handleParamValidation(ConstraintViolationException ex, HttpServletRequest req) {
         List<ApiError.FieldError> fields = ex.getConstraintViolations().stream()
