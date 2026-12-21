@@ -53,11 +53,16 @@ public class Booking {
 
     private Instant cancelledAt;
 
+    private String idempotencyKey;
+
+    private String requestHash;
+
     protected Booking() {
     }
 
     public Booking(Room room, String title, String organiserEmail, Set<String> attendees,
-                   Instant startAt, Instant endAt, Instant createdAt) {
+                   Instant startAt, Instant endAt, Instant createdAt, String idempotencyKey,
+                   String requestHash) {
         this.room = room;
         this.title = title;
         this.organiserEmail = organiserEmail;
@@ -66,6 +71,8 @@ public class Booking {
         this.endAt = endAt;
         this.status = BookingStatus.ACTIVE;
         this.createdAt = createdAt;
+        this.idempotencyKey = idempotencyKey;
+        this.requestHash = requestHash;
     }
 
     public Long getId() {
@@ -106,5 +113,9 @@ public class Booking {
 
     public Instant getCancelledAt() {
         return cancelledAt;
+    }
+
+    public String getRequestHash() {
+        return requestHash;
     }
 }
